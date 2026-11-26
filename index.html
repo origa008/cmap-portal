@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>cmap — Admin &amp; School Portal</title>
+<style>
+  :root {
+    --bg: #FAFAF8; --ink: #0F1F17; --ink-soft: #4A5A50; --card: #FFFFFF;
+    --line: #E4EAE2; --lime: #B5F24B; --danger: #C0392B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  .wordmark { font-weight: 800; letter-spacing: 0.14em; font-size: 22px; }
+  .wordmark span { background: var(--lime); padding: 0 6px; border-radius: 6px; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 20px; }
+  .sub { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .grid-login { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  @media (max-width: 720px) { .grid-login { grid-template-columns: 1fr; } }
+  h2 { font-size: 17px; margin-bottom: 6px; }
+  h3 { font-size: 15px; margin-bottom: 10px; }
+  label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 12px 0 6px; }
+  input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; background: #fff; color: var(--ink); }
+  button { cursor: pointer; border: none; font-size: 14px; }
+  .btn { background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 999px; margin-top: 16px; }
+  .btn.lime { background: var(--lime); color: var(--ink); font-weight: 600; }
+  .btn.small { padding: 7px 13px; margin-top: 0; font-size: 13px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.danger { background: transparent; color: var(--danger); border: 1px solid var(--line); }
+  .error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .stat b { font-size: 24px; display: block; }
+  .stat span { font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 16px; }
+  .tab { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+  .tab.active { background: var(--ink); color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); padding: 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .row-actions { display: flex; gap: 6px; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,31,23,0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 20px; padding: 22px; width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; }
+  .hidden { display: none !important; }
+  .note { font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="wordmark">c<span>map</span></div>
+      <div class="sub" id="roleLine">Admin &amp; school portal — live data, same database as the app</div>
+    </div>
+    <button class="btn ghost small hidden" id="logoutBtn">Log out</button>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginView">
+    <div class="grid-login">
+      <div class="card">
+        <h2>Admin</h2>
+        <p class="sub">Full access — every school, teacher, student, class and quiz.</p>
+        <label for="adminCode">Admin code</label>
+        <input id="adminCode" type="password" placeholder="Enter the admin code" autocomplete="off" />
+        <button class="btn" id="adminLoginBtn">Log in as admin</button>
+        <div class="error" id="adminError"></div>
+      </div>
+      <div class="card">
+        <h2>School</h2>
+        <p class="sub">Your school only — your teachers, students and parents.</p>
+        <label for="schoolPick">Your school</label>
+        <select id="schoolPick"><option value="">Loading schools…</option></select>
+        <label for="schoolCode">School code</label>
+        <input id="schoolCode" type="password" inputmode="numeric" placeholder="5-digit school code" autocomplete="off" />
+        <button class="btn" id="schoolLoginBtn">Log in as school</button>
+        <div class="error" id="schoolError"></div>
+      </div>
+    </div>
+    <p class="note">School codes are the 5-digit codes cmap gave your school. Parents are not a separate list — they are derived from each student's father CNIC, exactly as in the app.</p>
+  </section>
+
+  <!-- APP -->
+  <section id="appView" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="card">
+      <div class="toolbar">
+        <h3 id="sectionTitle"></h3>
+        <div>
+          <select id="schoolFilter" class="hidden" style="width:auto; display:inline-block; padding:8px 10px;"></select>
+          <button class="btn lime small hidden" id="addBtn">+ Add</button>
+        </div>
+      </div>
+      <div id="tableHost"></div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL FORM -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalFields"></div>
+    <div class="error" id="modalError"></div>
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button class="btn" id="modalSave" style="margin-top:0;">Save</button>
+      <button class="btn ghost" id="modalCancel" style="margin-top:0;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB = 'https://cmap-5256d-default-rtdb.asia-southeast1.firebasedatabase.app';
+const SUBJECTS = ['maths', 'physics', 'chemistry', 'biology', 'english'];
+const GRADES = ['Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
+
+async function req(method, path, body) {
+  let last;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(DB + path, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      if (!r.ok) throw new Error(method + ' ' + path + ' -> ' + r.status);
+      return await r.json();
+    } catch (e) { last = e; await new Promise(s => setTimeout(s, 1200)); }
+  }
+  throw last;
+}
+const getAll = async () => {
+  const [schools, teachers, students, classes, quizzes] = await Promise.all([
+    req('GET', '/schools.json'), req('GET', '/teachers.json'), req('GET', '/students.json'),
+    req('GET', '/classes.json'), req('GET', '/quizzes.json'),
+  ]);
+  const list = (o) => Object.values(o ?? {});
+  return { schools: list(schools), teachers: list(teachers), students: list(students), classes: list(classes), quizzes: list(quizzes) };
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || ('school-' + Date.now());
+
+let session = null; // { role: 'admin' } | { role: 'school', schoolId, schoolName }
+let data = null;
+let tab = 'teachers';
+let schoolFilter = '';
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- login ----------
+async function loadSchoolPick() {
+  try {
+    const schools = await req('GET', '/schools.json');
+    const list = Object.values(schools ?? {});
+    $('schoolPick').innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(s.name)} — ${esc(s.area)}</option>`).join('') || '<option value="">No schools yet</option>';
+  } catch { $('schoolPick').innerHTML = '<option value="">Could not load schools</option>'; }
+}
+$('adminLoginBtn').onclick = async () => {
+  $('adminError').textContent = '';
+  try {
+    const code = await req('GET', '/config/adminCode.json');
+    if (!code || $('adminCode').value.trim() !== String(code)) { $('adminError').textContent = 'That admin code is not right.'; return; }
+    session = { role: 'admin' };
+    enterApp();
+  } catch { $('adminError').textContent = 'Could not reach the database. Try again.'; }
+};
+$('schoolLoginBtn').onclick = async () => {
+  $('schoolError').textContent = '';
+  const id = $('schoolPick').value;
+  if (!id) { $('schoolError').textContent = 'Pick your school first.'; return; }
+  try {
+    const school = await req('GET', '/schools/' + id + '.json');
+    if (!school || $('schoolCode').value.trim() !== String(school.code)) { $('schoolError').textContent = 'That school code is not right.'; return; }
+    session = { role: 'school', schoolId: school.id, schoolName: school.name };
+    enterApp();
+  } catch { $('schoolError').textContent = 'Could not reach the database. Try again.'; }
+};
+$('logoutBtn').onclick = () => location.reload();
+
+async function enterApp() {
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  $('roleLine').textContent = session.role === 'admin' ? 'Logged in as admin — full access' : 'Logged in as ' + session.schoolName + ' — your school only';
+  tab = session.role === 'admin' ? 'schools' : 'teachers';
+  await refresh();
+}
+
+async function refresh() {
+  data = await getAll();
+  renderStats();
+  renderTabs();
+  renderSection();
+}
+
+function scoped(list) {
+  if (session.role === 'admin') return schoolFilter ? list.filter(x => x.schoolId === schoolFilter) : list;
+  return list.filter(x => x.schoolId === session.schoolId);
+}
+function parents() {
+  const byCnic = new Map();
+  for (const s of scoped(data.students)) {
+    if (!byCnic.has(s.fatherCnic)) byCnic.set(s.fatherCnic, { fatherName: s.fatherName, fatherCnic: s.fatherCnic, waNumber: s.waNumber, children: [] });
+    byCnic.get(s.fatherCnic).children.push(s);
+  }
+  return [...byCnic.values()];
+}
+
+function renderStats() {
+  const t = scoped(data.teachers), s = scoped(data.students), c = scoped(data.classes), q = scoped(data.quizzes);
+  const cards = [
+    ...(session.role === 'admin' ? [[data.schools.length, 'Schools']] : []),
+    [t.length, 'Teachers'], [s.length, 'Students'], [parents().length, 'Parents'], [c.length, 'Classes'], [q.length, 'Quizzes'],
+  ];
+  $('stats').innerHTML = cards.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+}
+
+function renderTabs() {
+  const defs = [
+    ...(session.role === 'admin' ? [['schools', 'Schools']] : []),
+    ['teachers', 'Teachers'], ['students', 'Students'], ['parents', 'Parents'], ['classes', 'Classes'], ['quizzes', 'Quizzes'],
+  ];
+  $('tabs').innerHTML = defs.map(([id, l]) => `<button class="tab ${tab === id ? 'active' : ''}" data-tab="${id}">${l}</button>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; renderTabs(); renderSection(); });
+  const filter = $('schoolFilter');
+  if (session.role === 'admin' && tab !== 'schools' && tab !== 'parents') {
+    filter.classList.remove('hidden');
+    filter.innerHTML = '<option value="">All schools</option>' + data.schools.map(s => `<option value="${esc(s.id)}" ${schoolFilter === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+    filter.onchange = () => { schoolFilter = filter.value; renderStats(); renderSection(); };
+  } else filter.classList.add('hidden');
+}
+function table(cols, rows) {
+  if (rows.length === 0) return '<p class="note">Nothing here yet.</p>';
+  return '<table><thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+}
+function actions(kind, id) {
+  return `<div class="row-actions"><button class="btn ghost small" onclick="openForm('${kind}','${id}')">Edit</button>` +
+    `<button class="btn danger small" onclick="removeRecord('${kind}','${id}')">Delete</button></div>`;
+}
+function schoolName(id) { const s = data.schools.find(x => x.id === id); return s ? s.name : (id || '—'); }
+
+function renderSection() {
+  const addBtn = $('addBtn');
+  addBtn.classList.add('hidden');
+  addBtn.onclick = () => openForm(tab, null);
+  let html = '';
+  if (tab === 'schools') {
+    $('sectionTitle').textContent = 'Schools';
+    addBtn.classList.remove('hidden');
+    html = table(['Name', 'Area', 'City', 'Code', ''], data.schools.map(s => [esc(s.name), esc(s.area), esc(s.city), esc(s.code), actions('schools', s.id)]));
+  } else if (tab === 'teachers') {
+    $('sectionTitle').textContent = 'Teachers';
+    addBtn.classList.remove('hidden');
+    html = table(['Name', 'School', 'CNIC', 'WhatsApp', 'Subjects', ''],
+      scoped(data.teachers).map(t => [esc(t.name), esc(t.schoolName || schoolName(t.schoolId)), esc(t.cnic), esc(t.waNumber), esc((t.subjects || []).join(', ')), actions('teachers', t.id)]));
+  } else if (tab === 'students') {
+    $('sectionTitle').textContent = 'Students';
+    addBtn.classList.remove('hidden');
+    html = table(['Name', 'Grade', 'School', 'Father', 'Father CNIC', 'WhatsApp', ''],
+      scoped(data.students).map(s => [esc(s.name), esc(s.grade), esc(s.schoolName || schoolName(s.schoolId)), esc(s.fatherName), esc(s.fatherCnic), esc(s.waNumber), actions('students', s.id)]));
+  } else if (tab === 'parents') {
+    $('sectionTitle').textContent = 'Parents (from student registrations)';
+    html = table(['Father', 'CNIC', 'WhatsApp', 'Children'],
+      parents().map(p => [esc(p.fatherName), esc(p.fatherCnic), esc(p.waNumber), esc(p.children.map(c => c.name + ' (' + c.grade + ')').join(', '))]));
+  } else if (tab === 'classes') {
+    $('sectionTitle').textContent = 'Classes';
+    html = table(['Title', 'Subject', 'Grade', 'Day', 'Starts', 'Mode', 'School', ...(session.role === 'admin' ? [''] : [])],
+      scoped(data.classes).map(c => [esc(c.title), esc(c.subjectId), esc(c.grade), esc(c.day), esc(c.startsAt), c.mode === 'video' ? 'Video lecture' : 'Live', esc(schoolName(c.schoolId)), ...(session.role === 'admin' ? [actions('classes', c.id)] : [])]));
+  } else if (tab === 'quizzes') {
+    $('sectionTitle').textContent = 'Quizzes';
+    html = table(['Title', 'Subject', 'Grade', 'Date', 'Questions', 'School', ...(session.role === 'admin' ? [''] : [])],
+      scoped(data.quizzes).map(q => [esc(q.title), esc(q.subjectId), esc(q.grade), esc(q.date), String((q.questions || []).length), esc(schoolName(q.schoolId)), ...(session.role === 'admin' ? [actions('quizzes', q.id)] : [])]));
+  }
+  $('tableHost').innerHTML = html;
+}
+
+// ---------- CRUD ----------
+let formState = null; // { kind, id|null }
+const FIELD_DEFS = {
+  schools: [
+    ['name', 'School name', 'text'], ['area', 'Area', 'text'], ['city', 'City', 'text'], ['code', 'Code (5 digits)', 'text'],
+  ],
+  teachers: [
+    ['name', 'Full name', 'text'], ['cnic', 'CNIC (13 digits)', 'text'], ['waNumber', 'WhatsApp number', 'text'],
+    ['address', 'Address', 'text'], ['subjects', 'Subjects (comma separated: maths, physics, chemistry, biology, english)', 'text'],
+  ],
+  students: [
+    ['name', 'Full name', 'text'], ['fatherName', "Father's name", 'text'], ['fatherCnic', 'Father CNIC (13 digits)', 'text'],
+    ['waNumber', 'WhatsApp number', 'text'], ['address', 'Address', 'text'], ['grade', 'Grade', 'grade'],
+    ['board', 'Board', 'text'], ['subjects', 'Subjects (comma separated)', 'text'],
+  ],
+};
+
+function openForm(kind, id) {
+  formState = { kind, id };
+  const record = id ? data[kind].find(x => x.id === id) : {};
+  $('modalTitle').textContent = (id ? 'Edit ' : 'Add ') + kind.slice(0, -1);
+  $('modalError').textContent = '';
+  let fields = FIELD_DEFS[kind].map(([key, label, type]) => {
+    const value = key === 'subjects' ? (record.subjects || []).join(', ') : (record[key] ?? '');
+    if (type === 'grade') {
+      return `<label>${label}</label><select id="f_grade">${GRADES.map(g => `<option ${record.grade === g ? 'selected' : ''}>${g}</option>`).join('')}</select>`;
+    }
+    return `<label>${label}</label><input id="f_${key}" value="${esc(value)}" />`;
+  }).join('');
+  if (kind !== 'schools') {
+    if (session.role === 'admin') {
+      fields += `<label>School</label><select id="f_schoolId">${data.schools.map(s => `<option value="${esc(s.id)}" ${record.schoolId === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
+    } else {
+      fields += `<p class="note">School: ${esc(session.schoolName)} (yours — fixed)</p>`;
+    }
+  }
+  $('modalFields').innerHTML = fields;
+  $('modalBg').classList.add('open');
+}
+$('modalCancel').onclick = () => $('modalBg').classList.remove('open');
+
+$('modalSave').onclick = async () => {
+  const { kind, id } = formState;
+  const val = (k) => { const el = $('f_' + k); return el ? el.value.trim() : ''; };
+  const record = id ? { ...data[kind].find(x => x.id === id) } : {};
+  for (const [key] of FIELD_DEFS[kind]) {
+    if (key === 'subjects') record.subjects = val('subjects') ? val('subjects').split(',').map(s => s.trim().toLowerCase()).filter(s => SUBJECTS.includes(s)) : [];
+    else record[key] = val(key);
+  }
+  if (!record.name) { $('modalError').textContent = 'Name is required.'; return; }
+  if (kind === 'schools' && !/^\d{5}$/.test(record.code || '')) { $('modalError').textContent = 'School code must be 5 digits.'; return; }
+  if (kind === 'teachers' && !/^\d{13}$/.test(record.cnic || '')) { $('modalError').textContent = 'CNIC must be 13 digits.'; return; }
+  if (kind === 'students' && !/^\d{13}$/.test(record.fatherCnic || '')) { $('modalError').textContent = 'Father CNIC must be 13 digits.'; return; }
+  try {
+    if (kind === 'schools') {
+      const newId = id || slugify(record.name);
+      record.id = newId;
+      await req('PUT', '/schools/' + newId + '.json', record);
+    } else {
+      const schoolId = session.role === 'school' ? session.schoolId : val('schoolId');
+      const school = data.schools.find(s => s.id === schoolId);
+      record.schoolId = schoolId;
+      record.schoolName = school ? school.name : '';
+      if (id) {
+        record.id = id;
+        await req('PUT', '/' + kind + '/' + id + '.json', record);
+      } else {
+        const res = await req('POST', '/' + kind + '.json', { ...record, createdAt: new Date().toISOString() });
+        await req('PATCH', '/' + kind + '/' + res.name + '.json', { id: res.name });
+      }
+    }
+    $('modalBg').classList.remove('open');
+    await refresh();
+  } catch { $('modalError').textContent = 'Save failed — check the connection and try again.'; }
+};
+
+async function removeRecord(kind, id) {
+  const record = data[kind].find(x => x.id === id);
+  if (session.role === 'school' && kind !== 'schools' && record && record.schoolId !== session.schoolId) return;
+  if (!confirm('Delete ' + (record?.name || record?.title || 'this record') + '? This cannot be undone.')) return;
+  await req('DELETE', '/' + kind + '/' + id + '.json');
+  await refresh();
+}
+
+loadSchoolPick();
+</script>
+</body>
+</html>
