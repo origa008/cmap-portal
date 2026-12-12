@@ -4,75 +4,190 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>cmap — Admin &amp; School Portal</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
 <style>
+  /* cmap app theme (Kaleem, 2026-12-12): solid white cards, 0 shadow,
+     black/grey regular-weight text, light lime, large cards with high
+     padding and slight gaps, large numbers, minimal headings. */
   :root {
-    --bg: #FAFAF8; --ink: #0F1F17; --ink-soft: #4A5A50; --card: #FFFFFF;
-    --line: #E4EAE2; --lime: #B5F24B; --danger: #C0392B;
+    --bg: #FFFFFF;
+    --ink: #111111;
+    --ink-soft: #6B6B6B;
+    --ink-faint: #9A9A9A;
+    --glass: #FFFFFF;
+    --glass-strong: #FFFFFF;
+    --glass-line: rgba(17, 17, 17, 0.08);
+    --line: rgba(17, 17, 17, 0.08);
+    --lime: #D8F3A5;
+    --lime-soft: #EDF8DC;
+    --lime-deep: #5C7A2E; /* small elements only, where light lime has no contrast */
+    --danger: #B42318;
+      --radius: 32px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
-  .wordmark { font-weight: 800; letter-spacing: 0.14em; font-size: 22px; }
-  .wordmark span { background: var(--lime); padding: 0 6px; border-radius: 6px; }
-  header.top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 20px; }
-  .sub { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
-  .grid-login { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-  @media (max-width: 720px) { .grid-login { grid-template-columns: 1fr; } }
-  h2 { font-size: 17px; margin-bottom: 6px; }
-  h3 { font-size: 15px; margin-bottom: 10px; }
-  label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 12px 0 6px; }
-  input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; background: #fff; color: var(--ink); }
-  button { cursor: pointer; border: none; font-size: 14px; }
-  .btn { background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 999px; margin-top: 16px; }
-  .btn.lime { background: var(--lime); color: var(--ink); font-weight: 600; }
-  .btn.small { padding: 7px 13px; margin-top: 0; font-size: 13px; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  .btn.danger { background: transparent; color: var(--danger); border: 1px solid var(--line); }
-  .error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 16px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
-  .stat b { font-size: 24px; display: block; }
-  .stat span { font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 16px; }
-  .tab { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
-  .tab.active { background: var(--ink); color: #fff; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); padding: 8px; border-bottom: 1px solid var(--line); }
-  td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .row-actions { display: flex; gap: 6px; }
-  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
-  .modal-bg { position: fixed; inset: 0; background: rgba(15,31,23,0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-weight: 400; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    /* White-dominant: plain white with only the faintest lime/grey washes
+       in the gaps; cards themselves are solid white. */
+    background:
+      radial-gradient(720px 460px at 8% -6%, rgba(221, 242, 184, 0.55), rgba(221, 242, 184, 0) 70%),
+      radial-gradient(820px 520px at 104% 12%, rgba(17, 17, 17, 0.05), rgba(17, 17, 17, 0) 70%),
+      radial-gradient(760px 560px at 50% 112%, rgba(221, 242, 184, 0.35), rgba(221, 242, 184, 0) 70%),
+      var(--bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 72px; }
+
+  /* Header — cmap logo (black rounded square, white mark) + wordmark */
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 4px 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; display: block; }
+  .wordmark { font-size: 24px; letter-spacing: 0.02em; color: var(--ink); }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; color: var(--ink-soft);
+    background: var(--glass); border: 1px solid var(--glass-line);
+  }
+  .live-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--ink-faint); flex: none; }
+  .live-pill.on { color: var(--ink); }
+  .live-pill.on .live-dot { background: var(--lime-deep); box-shadow: none; }
+
+  h1.greeting { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; padding: 8px 4px 26px; overflow-wrap: anywhere; }
+  .sub { color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+  .greeting-sub { padding: 0 4px 26px; }
+  h2 { font-size: 24px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  h3 { font-size: 22px; letter-spacing: -0.01em; }
+
+  /* White cards, 0 shadow */
+  .card, .stat, .records, .modal {
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    border-radius: var(--radius);
+    box-shadow: none;
+    -webkit-
+  }
+  .card { padding: 36px; }
+  .grid-login { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 760px) {
+    .grid-login { grid-template-columns: 1fr; }
+    .card { padding: 28px 22px; }
+    .wrap { padding: 24px 14px 56px; }
+  }
+  .card-icon, .stat-icon {
+    width: 48px; height: 48px; border-radius: 999px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--lime-soft); color: var(--ink);
+  }
+  .card-icon { margin-bottom: 20px; }
+  .card-icon svg, .stat-icon svg { width: 22px; height: 22px; }
+
+  label { display: block; font-size: 13px; color: var(--ink-soft); margin: 20px 0 8px 4px; }
+  input, select, textarea {
+    width: 100%; padding: 15px 20px; font-size: 15px; color: var(--ink);
+    background: var(--glass-strong); border: 1px solid var(--glass-line); border-radius: 999px;
+    outline: none; font-family: inherit;
+  }
+  textarea { border-radius: 24px; }
+  input::placeholder { color: var(--ink-faint); }
+  input:focus, select:focus, textarea:focus { border-color: rgba(92, 122, 46, 0.45); box-shadow: none; }
+  select { appearance: none; -webkit-appearance: none; cursor: pointer; }
+
+  button { cursor: pointer; border: none; font-size: 14px; font-family: inherit; color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--lime); color: var(--ink);
+    padding: 14px 24px; border-radius: 999px; margin-top: 24px;
+    border: 1px solid rgba(17, 17, 17, 0.04);
+  }
+  .btn:hover { filter: brightness(0.985); }
+  .btn.small { padding: 9px 17px; margin-top: 0; font-size: 13px; }
+  .btn.ghost { background: var(--glass-strong); color: var(--ink); border: 1px solid var(--glass-line); }
+  .btn.danger { background: transparent; color: var(--danger); border: 1px solid var(--glass-line); }
+  .error { color: var(--danger); font-size: 13px; margin-top: 12px; min-height: 16px; line-height: 1.45; }
+
+  /* Counts — large numbers, one quiet label */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(172px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .stat { padding: 28px; border-radius: 28px; }
+  .stat-icon { width: 42px; height: 42px; margin-bottom: 18px; }
+  .stat-icon svg { width: 20px; height: 20px; }
+  .stat .num { font-size: 44px; line-height: 1; letter-spacing: -0.03em; display: block; }
+  .stat .lbl { font-size: 13px; color: var(--ink-soft); display: block; margin-top: 10px; }
+  .records {
+    padding: 28px 36px; margin-bottom: 10px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 24px 10px;
+  }
+  .records .num { font-size: 32px; line-height: 1; letter-spacing: -0.02em; display: block; }
+  .records .lbl { font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .records .lbl svg { width: 16px; height: 16px; flex: none; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 10px; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-size: 14px; color: var(--ink-soft);
+    background: var(--glass); border: 1px solid var(--glass-line);
+  }
+  .tab svg { width: 17px; height: 17px; }
+  .tab:hover { color: var(--ink); }
+  .tab.active { background: var(--lime); color: var(--ink); border-color: rgba(17, 17, 17, 0.04); }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .toolbar-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .toolbar select { width: auto; padding: 11px 18px; font-size: 14px; }
+
+  /* Tables stay desktop-usable, inside the large white card */
+  .table-scroll { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  th { text-align: left; font-size: 12px; color: var(--ink-faint); padding: 14px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 17px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.45; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--lime-soft); }
+  td.roll { font-size: 17px; white-space: nowrap; }
+  .muted { color: var(--ink-faint); }
+  .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 10; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: rgba(255, 255, 255, 0.45);
+  }
   .modal-bg.open { display: flex; }
-  .modal { background: #fff; border-radius: 20px; padding: 22px; width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; }
+  .modal { background: #FFFFFF; padding: 36px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
   .hidden { display: none !important; }
-  .note { font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.45; }
+  .note { font-size: 13px; color: var(--ink-soft); margin-top: 14px; line-height: 1.55; }
+  .note.pad { padding: 6px 4px 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
-      <div class="wordmark">c<span>map</span></div>
-      <div class="sub" id="roleLine">Admin &amp; school portal — live data, same database as the app</div>
+    <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAATPUlEQVR42u3dW0wU1x8H8DPDLqyuRVm5VFTKtazRNsECVVGoGrVNTftgovGhpmDrpaVUk/pg+2BSfDAtJE2JMTVqNW1tbKXVRo14KalabBcDNaUFlJItFYRtBFlZ2NvM/B9+/55MUHEBmVmG7+cJYd3L7O8353fOnDmHMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgOETBEEQBBwHPb8CHAINQlwd6IrKcB8GSIBxQBRFCmVZlmVZHv2ziaJImTD6ZwMkwFid6SnuJUlSn7MnT56cmJiYnJycnp4+a9as+Pj4+Ph4m81msVgiIyOjoqIYYz6fz+/3e73e7u5ul8vlcrlu3brV0tLidDo7Ojr6+/vVrxIREUGZgJYBCRAWIiIiBEEIBoP8N8nJyfPnz8/JycnOzrbb7QkJCWazeQTPHAgEurq6mpqarl27VltbW1dX53Q6+V9NJpOiKJIk4StAAuhzyo+IiOBxHxkZuWjRohUrVixdujQrK8tisagfrK6FeJWv7v7y0zn/gSof9ZN4vd76+vrq6urz58/X1NT4/X6eCYOaHYCxLfEjIiL4P/Py8srLy5ubm9Xd1mAwGAgEgsGgJElUroyALMuSJPGnUv+pubm5vLw8Ly9P3RANShiAMQz9uLi4rVu3OhwOdbxSpI444h+ZD5QM6ud3OBxbt26Ni4tDGsCYFzz0c0pKSllZWWdnpzruqQjRjCRJ6kzo7OwsKytLSUlRd0vwrcFj6+bSD2lpaRUVFb29vbzO0TjuH5gJvDrq7e2tqKhIS0sb9LYBRl7zUEURExNTWlrqdrsp1AbVIbqjVoh+drvdpaWlMTExD+xJA4TKZDLRD0VFRU6nMzxD/2Fp4HQ6i4qKBn0QgFArfjpxZmZmnj59OvxD/2FpcPr06czMTPbfxWl8szCMir+kpIRqnnCo9UfcN3C73SUlJegVwDDKnri4uOPHj/OerjJu8Td//PhxGipFOQSPiP6CgoLW1tZxVPOEWBG1trYWFBQgB+DBRT+VBxs3bvT7/RT9ioHQx/H7/Rs3bmS4UAAP7PLu2bOHT0DQ5koWp80rUoO2Z88edIvh//jc/cOHD1PRPNZlz8MSbDSzhoY1mUJRlMOHD9OnxlUCYYJHv6IoJpPp66+/XrNmTSAQGNm85dApikLn3YaGhrNnzzY1NTHG7Hb7iy++OG/ePPUDxg59zMrKyvXr1weDQbpxB6fCCVr5mM3mM2fOUH2sQX9UUZS+vr5NmzYN6omaTKZNmzb19fXxh40p+rBnzpwxm82ohSZur1cQhMrKSs2iX5Ikj8eTn59Pb8CkQiGYn5/v8Xg0qIX4R66srOSHAlExgaKfTsBHjhzRJvr5kPy2bdsYY5GRkfe/K/rltm3bNLv4QB/8yJEj1AQhByYKin4a89Em+qnX29bWFhUV9bDTLZ2Jo6Ki2tra+H/RJgdoXAjXByZQ9BcWFmo52E8vdOjQoaHjjP506NAh7d9bYWHhxMyBiTUKRnfxLl68eP/+/ZIkaTw3prW19ZFlhiAIra2tGh8TSZL279+/ePHiYDA40eYLTaAEoEFPm8129OhRKnk1rnpDPL9qfBqm42AymY4ePWqz2RRFmVAXByZWAsiyfPDgwdmzZweDQS2/Zsq0efPmDb3SG/2VLghomZyiKAaDwdmzZx88eFCWZVwdM2bxwxgrLi7WZZ4PLYvS09MTGxv7sLu06PexsbE9PT30eF3mCxUXFzNMnDbeuV8QhNTUVI/Ho8FkhyGGQffu3csYo8tPg94hXYTeu3evXnOwaaKEx+NJTU3FLAkDnv6rqqr0nd9PL02nWAp6ugrGQ40aKN3fYVVVFRoBo0X/hg0bwmGSM43uHzhwICMjQ/0mMzIyDhw4oNnw/yMLoQ0bNkyQHDD4xT8a4pgyZUpjY+OMGTPCYYiDepk+n8/hcNy8eZOiPzc3NyoqKhw6oLIsC4Jw+/btOXPm0NwkLLo47k//paWlYXWPywOLnPC595IOVGlp6URoBIzcAtDAf1JS0h9//DFp0qSw2o5FUS1xzpdWD5/3pijKwMDA3Llz29rajD1f2sg9fUEQFEXZsWOH1Wqllj2s3ltERAR1gsNtMiZFvNVq3bFjhwb3J6AFGMPT/8yZM5uamiZPnsy0vbQ03lHT1N/fb7fb29vbDdwIGLYFoNP/9u3brVarJEmI/uEePUmSrFbr9u3bjd0ICAaO/piYmJaWFlolEwkwskagp6cnPT29p6eHDilagPE0+LN27VqbzRZu1f84OonIsmyz2dauXcuMOxxkzASQJEkUxc2bNyOOR2/z5s2iKBp1MzIDJgDto5ibm5uVlSXLMi7pj+ZIyrKclZWVm5urKIohj6QBE4AKHmq4seDHKNEBpINpyEpSMGT0m83mxsbG1NRUzG4ffQKIotja2jpnzpxAIMBU+1iiBQjLzyOKiqIsWLAA0f+4jqcsy6mpqQsWLDDkzWJG+zzUAqxatQr1z+OtguiQGq8KMloC0GDF8uXLx923xRfPor0t7kd/4nfzaHxOoUNqvLEgQyU0tddJSUnNzc0Wi2VYlzD5Zu6aTU3joazeg3W4CUP/nRujzBQEwev1ZmZmtrW10UE2TMwYah0YioDs7GyLxRL6qif0yEG36tKVhLEIKcq0+3e0vnv37r///utyuXp7e91ut9vtpjhTFMVsNk+dOvWJJ56Ijo622WyxsbHTpk2jWXT3P/NjX/aZpkVYLJbs7GyaHGqkmDFgAuTk5IQ+WMHzpL6+vqGhob+/PykpKScnJzY2lj3WtZrphC3+hzHW3t5eV1dXX19fX19/8+bNrq6unp6eR9YYgiBMnTp1+vTpCQkJaWlpdrt9zpw5GRkZKSkpVquVxz3dXPa4WjM6mDk5Od999x0uq4d1CcQYu3DhQoj3l9BjLl68uHDhQvXzxMXF7dy50+v1Ppa1mvmq/OT69esffvjhkiVLpkyZ8sD4joiI4DOlOfrlEME3c+bMlStXfvDBBydOnKDFFdUfc5RLAdD7v3DhAj/IEKan/0mTJrW3t4dycy094ODBg+rIU9cVBQUFbrd7lGs189D3eDyff/75kiVL1HULf0W+T0coH5PO6+rbCQY9xmq1Llq0aOfOnefOnevu7h60deQIPg4dq/b29kmTJjHMLAzn0396ejrd0Tf010xx+euvv1I8DYohQRBoreb169eP5mZF+o9+v7+iokJ9F/xY3ATDU2LQZ0lISFi3bt1XX33V0dEx4jaBHhkIBNLT09EIhCn64pcvXx766Z+G9h62FCH9/urVqyPIAb6y1YULF+bPn8/foTY3f/HWTB2p06ZNe+WVV7788ss7d+6ob/8NMQ3URwzTq8KyO28yMca2bNnyyPvf6bt0Op2RkZFDFB60fui777473Bvq6fllWX7//ff5U+l11uSdCv6bJ5988s033/zxxx956IeyEzgdgS1btjAspB7OCbB79+5Hxiudzs+fPz90a05Bs3LlymEt10OPdLvdq1evZv8teBgmfaRBmZCVlfXpp592dXXxdz7Ex6RDunv3boMlgNGKufj4+BAfGQwGQ+nP0cNCHy4URdHtdq9YseLUqVNms5lfX9MdD3FaC1oUxfr6+pKSkmeeeeadd965fv065SpdjR794QV9+gAnT558ZMlO57k///xz6DFyKoGKiopCLIFouNPn8y1btowxNtYbTj6ufjM/emvXrr1y5crDWgM6pCdPnkQfIKxHgS5fvhxKn5WC9dlnn1UHwQNrqlAySh0ib7/99riIfnVppC5pXn755XPnzt3fN6BPd/nyZYwChe8XyRhzOByhxCs94Ntvv6Vgvb8doGHQ559/PsRt3OkJT506Nb6if1APgR+Hl156iU4lfPNw+oAOh4PhOkA4++2330Lss9JjaNtGOt+rL7syxhITE2/cuPGwjd3v3wK1v78/IyNjvC8srp6ktG7dOjqeiqL4fD5Zlq9fv44YC9/TvyAIjY2NISYAj+yysjKbzTboCVeuXNnS0hLiU1EPYd++fYYZIeGtgdlsLi4u7uzspE/a0NDADzWibnwngLod6Ojo2L9//1tvvfX666/v2rXrp59+Uv81lFzy+/1z58412L4SvHc0Y8YM2rnjn3/+UR9wGMcl0NDLModS+aj/+5UrVwzZO1R3kfPz8z/77LPx2MMZgslIXxVNvGHDvHGbllFRD34P6hEOjV7rhx9+oNO/we7DpAynj3bp0qVLly4ZLMmNlgA+n2+U57nhooD4+eefDbyXBJ0gaJkgg2W4oRKAMdbd3a1xZIiieO/ePdrrxdi34RtycTjRYAnQ1dXFNFy7hl7I5XLduXMHHTAkgP5cLpf2L0q3Mhp1/WQkwHhy69YtjUsgxtjAwADDyCASQPeOGmOManGNRyqoA43TPxJA/wT4+++/g8EgLZCo2UtbLBYkABIgLBKgvb2dugHahCM1NfHx8bhbHAmgfwKIojgwMNDY2Kjx+Xj69OnTp09HAiAB9P4wosgYq62t1SwBaB8hi8Vit9uRAEiAsKiCKAE0i0W6+PXcc88hAZAAYZEA165d83q9NMNHm0aAMZafn8+wIDvojsLxl19+Gc2CVsNdAkhRlLt376IbgBZAfzSF/eLFi1p2AyRJmjp16gsvvDCyhc4BCfCYq6Cqqiqm+eWw1157jRoERBXoWQLRyp5//fXXcO+MGU0VJMvywMBAUlKSwW4KMzwDttcmkykQCCQnJy9cuJD2udCmCoqMjLx37151dTXNm0dsgZ7dANrVUJsWgF5IluWurq5p06aN3W5FAKGekkVRrKur02wsiK8N8d577zEsHwu6V0GMsc2bN2uZANQIdHZ22mw2bbbZA3hoC8AYi4mJuXPnDl+qXwOUbGVlZWgEICx6AuXl5cNd3X+Uw0GSJA0MDDz99NMMa2iCjqgImTVrVl9fn/aNAF2JQyMwDk6URv1giqJERET09vYmJibm5uZqMx5KiSdJUlpa2u3bt2tra00mE4ZEQc9G4Kmnnurr6xvlZo8j2Be1t7c3JSUFhRDo3xMoLS3VsifAC6GamhrarA4jQqDbcJAoitHR0e3t7aEv9/kYLwt89NFHbHzuGACGagQ2bNigcSMgyzK93Jo1a9AhBv1zoKqqSsvrYnxU1OPxZGVlMWytBfr2hlNTUz0ez7B2SH8sl4dpT+KEhAR0iEHnRqC4uFjjQoi3OVevXrVarZgsDbqhKvz777/XPgfo5c6ePUsb9CIHQJ9CSBRFm83W1tam5UxpdQ588803LJy2j4eJWAgtXrw4EAho3BngOfDFF1+w/8Zn8Y2APoVQYWGh9oUQf8Vjx47RFkzIAdAtB/bs2UN7iumSAydOnKC9uDE2ClrjO4IdOXJExxy4ePEiLSWEa2SgQw5QEVJZWaljDjQ0NKSnpyMHQJ8cEEXRbDafOXNGxxzo6OjIy8ujHMCcOdAUXSE2m83Hjx/XJQfoGpnX633jjTcwNAS65YAgCIcPH6aI1HhslF+OqKiooA4xyiHQoRbi40Iaz5rmN9AoilJdXZ2cnExDQyiHQOs+MWNs48aNVAjpdYnA5XKtW7eO3hVGSEFTVHsUFBS0trZSRGpcDvGp2vv27bNaregZgz45EBcXR91ije8fUJdDv//++7Jly9AUgNZ4tJWUlLjdbsoBXWbOKYryySefREdH07vCABFo3S3OzMw8ffo0D0qN76Shl2tubl69ejVvoFARgablEGOsqKjI6XTqkga8KTh27FhmZuagNwYwtvjE/ZiYmNLSUqqINE4DSZKoALt3796uXbumTJmCjgHo0ytIS0urqKjo7e3l/WPN+ga8L37jxo3CwkJ6S9iIALTrFfA0SElJKSsr6+zsVC9/okEm8HVWFEVxOByvvvoqvhfQuiLiaRAXF7d161aHwzEoQMduMgWNkPp8Pp4GNTU1drsdM4hAtzRgjOXl5ZWXlzc3Nw+qWCgZRrMmKU3K4E+l/lNjY+PHH3+8atWq6OhoFEKjattxCEZTFAWDQfpnZGTkokWLVqxYsXTp0qysLIvFon4wrc/O/+OgH5hqS2P+w/03znu93vr6+urq6vPnz9fU1Pj9fnwLSICw6CILgsAzgTGWnJw8f/78nJyc7Oxsu92ekJAwsrVBA4FAV1dXU1PTtWvXamtr6+rqnE4n/6vJZKIxInwFSICwaBBoZjX1hvnvJ0+enJiYmJycnJ6ePmvWrPj4+Pj4eJvNZrFYIiMjo6KiGGM+n8/v93u93u7ubpfL5XK5bt261dLS4nQ6Ozo6+vv7BzU7VB2pXwWQAOHVSaC6XF35jObZRFHkvQIcXiTAOGsZOF7lc8N9GIAB0wPHAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARuB/5DlQZKDTjhMAAAAASUVORK5CYII=" alt="cmap logo" /><span class="wordmark">cmap</span></div>
+    <div class="top-actions">
+      <span class="live-pill hidden" id="livePill" role="status" aria-live="polite"><span class="live-dot"></span><span id="liveText">connecting</span></span>
+      <button class="btn ghost small hidden" id="logoutBtn">Log out</button>
     </div>
-    <button class="btn ghost small hidden" id="logoutBtn">Log out</button>
   </header>
+
+  <h1 class="greeting" id="greeting">hello!</h1>
 
   <!-- LOGIN -->
   <section id="loginView">
     <div class="grid-login">
       <div class="card">
+        <span class="card-icon" data-icon="admin"></span>
         <h2>Admin</h2>
-        <p class="sub">Full access — every school, teacher, student, class and quiz.</p>
         <label for="adminCode">Admin code</label>
         <input id="adminCode" type="password" placeholder="Enter the admin code" autocomplete="off" />
         <button class="btn" id="adminLoginBtn">Log in as admin</button>
         <div class="error" id="adminError"></div>
       </div>
       <div class="card">
+        <span class="card-icon" data-icon="schools"></span>
         <h2>School</h2>
-        <p class="sub">Your school only — your teachers, students and parents.</p>
         <label for="schoolPick">Your school</label>
         <select id="schoolPick"><option value="">Loading schools…</option></select>
         <label for="schoolCode">School code</label>
@@ -81,19 +196,20 @@
         <div class="error" id="schoolError"></div>
       </div>
     </div>
-    <p class="note">School codes are the 5-digit codes cmap gave your school. Parents are not a separate list — they are derived from each student's father CNIC, exactly as in the app.</p>
+    <p class="note pad">School codes are the 5-digit codes cmap gave your school. Parents are not a separate list — they are derived from each student's father CNIC, exactly as in the app.</p>
   </section>
 
   <!-- APP -->
   <section id="appView" class="hidden">
     <div class="stats" id="stats"></div>
+    <div class="records" id="records"></div>
     <div class="tabs" id="tabs"></div>
     <div class="card">
       <div class="toolbar">
         <h3 id="sectionTitle"></h3>
-        <div>
-          <select id="schoolFilter" class="hidden" style="width:auto; display:inline-block; padding:8px 10px;"></select>
-          <button class="btn lime small hidden" id="addBtn">+ Add</button>
+        <div class="toolbar-tools">
+          <select id="schoolFilter" class="hidden" aria-label="Filter by school"></select>
+          <button class="btn small hidden" id="addBtn">+ Add</button>
         </div>
       </div>
       <div id="tableHost"></div>
@@ -107,9 +223,9 @@
     <h3 id="modalTitle"></h3>
     <div id="modalFields"></div>
     <div class="error" id="modalError"></div>
-    <div style="display:flex; gap:8px; margin-top:16px;">
-      <button class="btn" id="modalSave" style="margin-top:0;">Save</button>
-      <button class="btn ghost" id="modalCancel" style="margin-top:0;">Cancel</button>
+    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+      <button class="btn" id="modalSave" style="margin-top:16px;">Save</button>
+      <button class="btn ghost" id="modalCancel" style="margin-top:16px;">Cancel</button>
     </div>
   </div>
 </div>
@@ -118,6 +234,37 @@
 const DB = 'https://cmap-5256d-default-rtdb.asia-southeast1.firebasedatabase.app';
 const SUBJECTS = ['maths', 'physics', 'chemistry', 'biology', 'english'];
 const GRADES = ['Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
+// Every node the portal shows, named exactly as in the app
+// (cmap-app/src/services/database.ts). Deliberately NOT the database root:
+// the root also holds config/ and the WhatsApp outreach queues, which this
+// page has no business streaming.
+const NODES = [
+  'schools', 'sections', 'teachers', 'students', 'lectures', 'classes', 'quizzes',
+  'enrolments', 'schoolAttendance', 'diary', 'papers', 'paperScores', 'schoolReports',
+];
+
+// Simple line icons, same quiet style as the app. No emoji, no icon font.
+const ICON_PATHS = {
+  admin: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/>',
+  schools: '<path d="M4 21V9l8-5 8 5v12"/><path d="M2.5 21h19"/><path d="M9.5 21v-5h5v5"/>',
+  sections: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  teachers: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/><path d="M17.5 4.5l3 1.5-3 1.5"/>',
+  students: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.9-3.1 2.9-4.6 5.5-4.6s4.6 1.5 5.5 4.6"/><path d="M15.5 5.8a3.2 3.2 0 0 1 0 5.6M17.8 15.7c1.4.7 2.3 2.1 2.8 4.3"/>',
+  parents: '<path d="M12 20.5S4 15.6 4 9.9C4 6.9 6.2 5 8.6 5c1.5 0 2.8.8 3.4 1.9C12.6 5.8 13.9 5 15.4 5 17.8 5 20 6.9 20 9.9c0 5.7-8 10.6-8 10.6Z"/>',
+  lectures: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.8l5 3.2-5 3.2Z"/>',
+  classes: '<rect x="3.5" y="6" width="12.5" height="12" rx="3"/><path d="M16 10.5l4.5-2.6v8.2L16 13.5"/>',
+  quizzes: '<path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><path d="M3.8 6.5l1 1 1.8-2M3.8 12l1 1 1.8-2M3.8 17.5l1 1 1.8-2"/>',
+  enrolments: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
+  schoolAttendance: '<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 15.2l2 2 4-4.2"/>',
+  diary: '<path d="M6 3.5h12.5v17H6Z"/><path d="M6 3.5A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5M9.5 8.5h5.5M9.5 12.5h5.5"/>',
+  papers: '<path d="M7 3.5h7l4 4v13H7Z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/>',
+  paperScores: '<path d="M4 20.5h16.5"/><path d="M7.5 20.5v-6M12 20.5v-10M16.5 20.5v-13"/>',
+  schoolReports: '<path d="M7 3.5h7l4 4v13H7Z"/><path d="M14 3.5v4h4"/><circle cx="12.5" cy="13.5" r="3"/><path d="M12.5 12v1.5l1.2.8"/>',
+};
+const icon = (name) =>
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  (ICON_PATHS[name] || ICON_PATHS.sections) + '</svg>';
+document.querySelectorAll('[data-icon]').forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
 
 async function req(method, path, body) {
   let last;
@@ -134,13 +281,15 @@ async function req(method, path, body) {
   }
   throw last;
 }
+// One RTDB node -> a list. The key is the fallback id, so a record the app
+// or this page has only just POSTed (id PATCHed a moment later) still has
+// one when the live listener sees it first.
+const toList = (o) => Object.entries(o ?? {})
+  .filter(([, v]) => v && typeof v === 'object')
+  .map(([key, v]) => ({ ...v, id: v.id || key }));
 const getAll = async () => {
-  const [schools, teachers, students, classes, quizzes] = await Promise.all([
-    req('GET', '/schools.json'), req('GET', '/teachers.json'), req('GET', '/students.json'),
-    req('GET', '/classes.json'), req('GET', '/quizzes.json'),
-  ]);
-  const list = (o) => Object.values(o ?? {});
-  return { schools: list(schools), teachers: list(teachers), students: list(students), classes: list(classes), quizzes: list(quizzes) };
+  const values = await Promise.all(NODES.map((n) => req('GET', '/' + n + '.json')));
+  return Object.fromEntries(NODES.map((n, i) => [n, toList(values[i])]));
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || ('school-' + Date.now());
@@ -151,6 +300,108 @@ let tab = 'teachers';
 let schoolFilter = '';
 
 const $ = (id) => document.getElementById(id);
+
+// ---------- real-time sync with the app ----------
+// The app subscribes to this same Realtime Database, so the portal does
+// too: one Firebase JS SDK connection (a single socket — thirteen REST
+// EventSources would fight the browser's per-host connection limit and
+// could starve the page's own CRUD fetches) with one onValue listener per
+// node above. The SDK reconnects by itself with backoff; .info/connected
+// drives the live pill. Writes stay on the existing REST calls, and both
+// sides see each other's changes because it is one database.
+//
+// Not losing the user's place: incoming data always lands in `data`
+// straight away, but the re-render is debounced and HELD while a form is
+// open or a control in the app view has focus (the school filter), then
+// flushed when the form closes / focus leaves. Scroll position is
+// restored around the render, and tab + school filter live in state, so
+// they survive. If the SDK itself cannot load (CDN unreachable), the page
+// falls back to a quiet REST re-read every 20 seconds and keeps retrying
+// the SDK with backoff, so it never sits silently stale.
+let realtimeConnected = false;
+let realtimeStarted = false;
+let renderTimer = null;
+let renderPending = false;
+let pollTimer = null;
+let sdkRetryMs = 2000;
+
+function setLive(state) { // 'live' | 'connecting' | 'offline'
+  realtimeConnected = state === 'live';
+  const pill = $('livePill');
+  pill.classList.remove('hidden');
+  pill.classList.toggle('on', realtimeConnected);
+  $('liveText').textContent = state === 'live' ? 'live' : state === 'offline' ? 'offline — reconnecting' : 'connecting';
+}
+function userIsEditing() {
+  if ($('modalBg').classList.contains('open')) return true;
+  const el = document.activeElement;
+  return !!(el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && $('appView').contains(el));
+}
+function renderAll() {
+  renderPending = false;
+  if (!data || !session) return;
+  const y = window.scrollY;
+  renderStats();
+  renderTabs();
+  renderSection();
+  if (window.scrollY !== y) window.scrollTo(0, y);
+}
+function scheduleRender() {
+  if (userIsEditing()) { renderPending = true; return; }
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => { if (userIsEditing()) renderPending = true; else renderAll(); }, 120);
+}
+function flushPending() {
+  if (renderPending && !userIsEditing()) renderAll();
+}
+document.addEventListener('focusout', () => setTimeout(flushPending, 0));
+
+async function startRealtime() {
+  if (realtimeStarted) return;
+  realtimeStarted = true;
+  setLive('connecting');
+  const connect = async () => {
+    try {
+      const [{ initializeApp }, { getDatabase, ref, onValue }] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js'),
+      ]);
+      // databaseURL alone is enough for the Realtime Database; there is no
+      // API key or auth in this page (see the rules caveat — access is
+      // governed by the database rules, and admin/school scoping below is
+      // client-side, exactly as it was with the REST reads).
+      const db = getDatabase(initializeApp({ databaseURL: DB }));
+      onValue(ref(db, '.info/connected'), (snap) => setLive(snap.val() === true ? 'live' : 'offline'));
+      for (const node of NODES) {
+        onValue(ref(db, node),
+          (snap) => { data = { ...data, [node]: toList(snap.val()) }; scheduleRender(); },
+          (err) => { console.warn('cmap portal: live listener for ' + node + ' failed', err); setLive('offline'); });
+      }
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      sdkRetryMs = 2000;
+    } catch (e) {
+      console.warn('cmap portal: Firebase SDK did not load, falling back to periodic re-reads', e);
+      setLive('offline');
+      if (!pollTimer) {
+        pollTimer = setInterval(async () => {
+          if (userIsEditing()) return;
+          try { data = await getAll(); scheduleRender(); } catch { /* keep the last good data */ }
+        }, 20000);
+      }
+      setTimeout(connect, sdkRetryMs);
+      sdkRetryMs = Math.min(sdkRetryMs * 2, 60000);
+    }
+  };
+  connect();
+}
+// After our own write the live listener is the source of truth; a REST
+// re-read racing it could briefly put older data back. Only re-read when
+// we are not connected.
+async function syncAfterWrite() {
+  if (realtimeConnected) { flushPending(); return; }
+  try { data = await getAll(); } catch { /* keep the last good data */ }
+  renderAll();
+}
 
 // ---------- login ----------
 async function loadSchoolPick() {
@@ -186,16 +437,11 @@ async function enterApp() {
   $('loginView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   $('logoutBtn').classList.remove('hidden');
-  $('roleLine').textContent = session.role === 'admin' ? 'Logged in as admin — full access' : 'Logged in as ' + session.schoolName + ' — your school only';
+  $('greeting').textContent = session.role === 'admin' ? 'hello admin!' : 'hello ' + session.schoolName + '!';
   tab = session.role === 'admin' ? 'schools' : 'teachers';
-  await refresh();
-}
-
-async function refresh() {
-  data = await getAll();
-  renderStats();
-  renderTabs();
-  renderSection();
+  data = await getAll(); // first paint straight away, then the listeners take over
+  renderAll();
+  startRealtime();
 }
 
 function scoped(list) {
@@ -212,23 +458,44 @@ function parents() {
 }
 
 function renderStats() {
-  const t = scoped(data.teachers), s = scoped(data.students), c = scoped(data.classes), q = scoped(data.quizzes);
   const cards = [
-    ...(session.role === 'admin' ? [[data.schools.length, 'Schools']] : []),
-    [t.length, 'Teachers'], [s.length, 'Students'], [parents().length, 'Parents'], [c.length, 'Classes'], [q.length, 'Quizzes'],
+    ...(session.role === 'admin' ? [['schools', data.schools.length, 'Schools']] : []),
+    ['sections', scoped(data.sections).length, 'Sections'],
+    ['teachers', scoped(data.teachers).length, 'Teachers'],
+    ['students', scoped(data.students).length, 'Students'],
+    ['parents', parents().length, 'Parents'],
+    ['lectures', scoped(data.lectures).length, 'Lectures'],
+    ['classes', scoped(data.classes).length, 'Classes'],
+    ['quizzes', scoped(data.quizzes).length, 'Quizzes'],
   ];
-  $('stats').innerHTML = cards.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('stats').innerHTML = cards.map(([ic, n, l]) =>
+    `<div class="stat"><span class="stat-icon">${icon(ic)}</span><span class="num">${n}</span><span class="lbl">${l}</span></div>`).join('');
+  // The school's own records, entered by teachers in the app and counted
+  // live here. Read-only in the portal — teachers own them in the app.
+  const records = [
+    ['schoolAttendance', scoped(data.schoolAttendance).length, 'Attendance marks'],
+    ['diary', scoped(data.diary).length, 'Diary entries'],
+    ['papers', scoped(data.papers).length, 'Papers'],
+    ['paperScores', scoped(data.paperScores).length, 'Paper scores'],
+    ['schoolReports', scoped(data.schoolReports).length, 'Reports'],
+    ['enrolments', scoped(data.enrolments).length, 'Enrolments'],
+  ];
+  $('records').innerHTML = records.map(([ic, n, l]) =>
+    `<div><span class="num">${n}</span><span class="lbl">${icon(ic)}${l}</span></div>`).join('');
 }
 
 function renderTabs() {
   const defs = [
     ...(session.role === 'admin' ? [['schools', 'Schools']] : []),
-    ['teachers', 'Teachers'], ['students', 'Students'], ['parents', 'Parents'], ['classes', 'Classes'], ['quizzes', 'Quizzes'],
+    ['sections', 'Sections'], ['teachers', 'Teachers'], ['students', 'Students'], ['parents', 'Parents'],
+    ['lectures', 'Lectures'], ['classes', 'Classes'], ['quizzes', 'Quizzes'],
   ];
-  $('tabs').innerHTML = defs.map(([id, l]) => `<button class="tab ${tab === id ? 'active' : ''}" data-tab="${id}">${l}</button>`).join('');
+  $('tabs').innerHTML = defs.map(([id, l]) => `<button class="tab ${tab === id ? 'active' : ''}" data-tab="${id}">${icon(id)}${l}</button>`).join('');
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; renderTabs(); renderSection(); });
   const filter = $('schoolFilter');
-  if (session.role === 'admin' && tab !== 'schools' && tab !== 'parents') {
+  // Parents included: the filter always scoped them, it was just hidden
+  // on that tab, so a filter set elsewhere looked like missing parents.
+  if (session.role === 'admin' && tab !== 'schools') {
     filter.classList.remove('hidden');
     filter.innerHTML = '<option value="">All schools</option>' + data.schools.map(s => `<option value="${esc(s.id)}" ${schoolFilter === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
     filter.onchange = () => { schoolFilter = filter.value; renderStats(); renderSection(); };
@@ -236,14 +503,49 @@ function renderTabs() {
 }
 function table(cols, rows) {
   if (rows.length === 0) return '<p class="note">Nothing here yet.</p>';
-  return '<table><thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>' +
-    rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+  return '<div class="table-scroll"><table><thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map(c => Array.isArray(c) ? `<td class="${c[1]}">${c[0]}</td>` : `<td>${c}</td>`).join('') + '</tr>').join('') +
+    '</tbody></table></div>';
 }
 function actions(kind, id) {
   return `<div class="row-actions"><button class="btn ghost small" onclick="openForm('${kind}','${id}')">Edit</button>` +
     `<button class="btn danger small" onclick="removeRecord('${kind}','${id}')">Delete</button></div>`;
 }
 function schoolName(id) { const s = data.schools.find(x => x.id === id); return s ? s.name : (id || '—'); }
+function studentSection(student) {
+  if (student.sectionName) return student.sectionName;
+  const section = data.sections.find(x => x.id === student.sectionId);
+  return section ? section.name : '—';
+}
+// Roll numbers are captured at registration in the app from 2026-12-11;
+// older students have none. Sort numbers as numbers ('2' before '10'),
+// missing last, whatever type a record carries.
+function rollValue(student) {
+  const raw = student.rollNumber;
+  if (raw === undefined || raw === null || String(raw).trim() === '') return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : String(raw).trim();
+}
+function compareRoll(a, b) {
+  const ra = rollValue(a), rb = rollValue(b);
+  if (ra === null || rb === null) return (ra === null) - (rb === null);
+  if (typeof ra === 'number' && typeof rb === 'number') return ra - rb;
+  return String(ra).localeCompare(String(rb), undefined, { numeric: true, sensitivity: 'base' });
+}
+function sortedStudents() {
+  return [...scoped(data.students)].sort((a, b) =>
+    schoolName(a.schoolId).localeCompare(schoolName(b.schoolId)) ||
+    (GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade)) ||
+    studentSection(a).localeCompare(studentSection(b), undefined, { sensitivity: 'base' }) ||
+    compareRoll(a, b) ||
+    String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' }));
+}
+function sortedSections() {
+  return [...scoped(data.sections)].sort((a, b) =>
+    schoolName(a.schoolId).localeCompare(schoolName(b.schoolId)) ||
+    (GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade)) ||
+    String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' }));
+}
 
 function renderSection() {
   const addBtn = $('addBtn');
@@ -254,6 +556,14 @@ function renderSection() {
     $('sectionTitle').textContent = 'Schools';
     addBtn.classList.remove('hidden');
     html = table(['Name', 'Area', 'City', 'Code', ''], data.schools.map(s => [esc(s.name), esc(s.area), esc(s.city), esc(s.code), actions('schools', s.id)]));
+  } else if (tab === 'sections') {
+    $('sectionTitle').textContent = 'Sections';
+    addBtn.classList.remove('hidden');
+    const sections = sortedSections();
+    html = sections.length === 0
+      ? '<p class="note">No sections yet in this view. Use + Add to create one — for example Class 6, section A. A grade with no sections simply works as one whole grade.</p>'
+      : table(['Grade', 'Section', 'School', ''],
+          sections.map(s => [esc(s.grade), esc(s.name), esc(schoolName(s.schoolId)), actions('sections', s.id)]));
   } else if (tab === 'teachers') {
     $('sectionTitle').textContent = 'Teachers';
     addBtn.classList.remove('hidden');
@@ -262,12 +572,28 @@ function renderSection() {
   } else if (tab === 'students') {
     $('sectionTitle').textContent = 'Students';
     addBtn.classList.remove('hidden');
-    html = table(['Name', 'Grade', 'School', 'Father', 'Father CNIC', 'WhatsApp', ''],
-      scoped(data.students).map(s => [esc(s.name), esc(s.grade), esc(s.schoolName || schoolName(s.schoolId)), esc(s.fatherName), esc(s.fatherCnic), esc(s.waNumber), actions('students', s.id)]));
+    html = table(['Roll no.', 'Name', 'Grade', 'Section', 'School', 'Father', 'Father CNIC', 'WhatsApp', ''],
+      sortedStudents().map(s => [
+        [rollValue(s) === null ? '<span class="muted">—</span>' : esc(s.rollNumber), 'roll'],
+        esc(s.name), esc(s.grade), esc(studentSection(s)), esc(s.schoolName || schoolName(s.schoolId)),
+        esc(s.fatherName), esc(s.fatherCnic), esc(s.waNumber), actions('students', s.id),
+      ]));
   } else if (tab === 'parents') {
     $('sectionTitle').textContent = 'Parents (from student registrations)';
     html = table(['Father', 'CNIC', 'WhatsApp', 'Children'],
-      parents().map(p => [esc(p.fatherName), esc(p.fatherCnic), esc(p.waNumber), esc(p.children.map(c => c.name + ' (' + c.grade + ')').join(', '))]));
+      parents().map(p => [esc(p.fatherName), esc(p.fatherCnic), esc(p.waNumber),
+        esc([...p.children].sort(compareRoll).map(c => c.name + ' (' + c.grade + (rollValue(c) === null ? '' : ', roll ' + c.rollNumber) + ')').join(', '))]));
+  } else if (tab === 'lectures') {
+    $('sectionTitle').textContent = 'Lectures';
+    const lectures = [...scoped(data.lectures)].sort((a, b) =>
+      schoolName(a.schoolId).localeCompare(schoolName(b.schoolId)) ||
+      (GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade)) ||
+      String(a.subjectId || '').localeCompare(String(b.subjectId || '')) ||
+      (Number(a.order) || 0) - (Number(b.order) || 0));
+    html = table(['Title', 'Subject', 'Grade', 'Chapter', 'Teacher', 'School', ''],
+      lectures.map(l => [esc(l.title), esc(l.subjectId), esc(l.grade), esc(l.chapter), esc(l.teacherName), esc(schoolName(l.schoolId)),
+        l.published === false ? '<span class="muted">not published</span>' : '']))
+      + '<p class="note">Lectures are made and edited by teachers in the app — they appear here live, read-only.</p>';
   } else if (tab === 'classes') {
     $('sectionTitle').textContent = 'Classes';
     html = table(['Title', 'Subject', 'Grade', 'Day', 'Starts', 'Mode', 'School', ...(session.role === 'admin' ? [''] : [])],
@@ -286,32 +612,67 @@ const FIELD_DEFS = {
   schools: [
     ['name', 'School name', 'text'], ['area', 'Area', 'text'], ['city', 'City', 'text'], ['code', 'Code (5 digits)', 'text'],
   ],
+  sections: [
+    ['grade', 'Grade', 'grade'], ['name', 'Section name (for example A)', 'text'],
+  ],
   teachers: [
     ['name', 'Full name', 'text'], ['cnic', 'CNIC (13 digits)', 'text'], ['waNumber', 'WhatsApp number', 'text'],
     ['address', 'Address', 'text'], ['subjects', 'Subjects (comma separated: maths, physics, chemistry, biology, english)', 'text'],
   ],
   students: [
-    ['name', 'Full name', 'text'], ['fatherName', "Father's name", 'text'], ['fatherCnic', 'Father CNIC (13 digits)', 'text'],
-    ['waNumber', 'WhatsApp number', 'text'], ['address', 'Address', 'text'], ['grade', 'Grade', 'grade'],
+    ['name', 'Full name', 'text'], ['rollNumber', 'Roll number', 'roll'], ['fatherName', "Father's name", 'text'],
+    ['fatherCnic', 'Father CNIC (13 digits)', 'text'], ['waNumber', 'WhatsApp number', 'text'],
+    ['address', 'Address', 'text'], ['grade', 'Grade', 'grade'],
     ['board', 'Board', 'text'], ['subjects', 'Subjects (comma separated)', 'text'],
   ],
+  // Classes and quizzes are created by teachers in the app; admin can
+  // correct their details here. Everything not listed — a quiz's
+  // questions, a class's video link, teacher, model, centre — is carried
+  // through untouched, because the save starts from the existing record.
+  // (Before 2026-12-11 these two had Edit buttons but no field definitions,
+  // so Edit simply threw and nothing opened.)
+  classes: [
+    ['title', 'Title', 'text'], ['subjectId', 'Subject', 'subject'], ['grade', 'Grade', 'grade'],
+    ['day', 'Day', 'date'], ['startsAt', 'Starts at', 'time'], ['durationMin', 'Length (minutes)', 'number'],
+  ],
+  quizzes: [
+    ['title', 'Title', 'text'], ['subjectId', 'Subject', 'subject'], ['grade', 'Grade', 'grade'],
+    ['date', 'Date', 'date'],
+  ],
 };
+const TITLED = ['classes', 'quizzes']; // records named by title, not name
+const EDIT_ONLY = ['classes', 'quizzes']; // made in the app, never added here
 
 function openForm(kind, id) {
-  formState = { kind, id };
+  if (!FIELD_DEFS[kind]) return;
+  if (!id && EDIT_ONLY.includes(kind)) return;
   const record = id ? data[kind].find(x => x.id === id) : {};
-  $('modalTitle').textContent = (id ? 'Edit ' : 'Add ') + kind.slice(0, -1);
+  if (id && !record) return;
+  if (session.role === 'school' && (kind === 'schools' || EDIT_ONLY.includes(kind) || (id && record.schoolId !== session.schoolId))) return;
+  formState = { kind, id };
+  const SINGULAR = { schools: 'school', sections: 'section', teachers: 'teacher', students: 'student', classes: 'class', quizzes: 'quiz' };
+  $('modalTitle').textContent = (id ? 'Edit ' : 'Add ') + (SINGULAR[kind] || kind);
   $('modalError').textContent = '';
   let fields = FIELD_DEFS[kind].map(([key, label, type]) => {
     const value = key === 'subjects' ? (record.subjects || []).join(', ') : (record[key] ?? '');
     if (type === 'grade') {
       return `<label>${label}</label><select id="f_grade">${GRADES.map(g => `<option ${record.grade === g ? 'selected' : ''}>${g}</option>`).join('')}</select>`;
     }
+    if (type === 'subject') {
+      return `<label>${label}</label><select id="f_subjectId">${SUBJECTS.map(s => `<option value="${s}" ${record.subjectId === s ? 'selected' : ''}>${s}</option>`).join('')}</select>`;
+    }
+    if (type === 'roll') {
+      return `<label>${label}</label><input id="f_rollNumber" inputmode="numeric" placeholder="For example 12" value="${esc(value)}" />`;
+    }
+    if (type === 'date' || type === 'time' || type === 'number') {
+      return `<label>${label}</label><input id="f_${key}" type="${type}"${type === 'number' ? ' min="1"' : ''} value="${esc(value)}" />`;
+    }
     return `<label>${label}</label><input id="f_${key}" value="${esc(value)}" />`;
   }).join('');
+  if (kind === 'quizzes') fields += '<p class="note">Questions stay exactly as the teacher wrote them — edit those in the app.</p>';
   if (kind !== 'schools') {
     if (session.role === 'admin') {
-      fields += `<label>School</label><select id="f_schoolId">${data.schools.map(s => `<option value="${esc(s.id)}" ${record.schoolId === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
+      fields += `<label>School</label><select id="f_schoolId">${data.schools.map(s => `<option value="${esc(s.id)}" ${(record.schoolId || schoolFilter) === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
     } else {
       fields += `<p class="note">School: ${esc(session.schoolName)} (yours — fixed)</p>`;
     }
@@ -319,49 +680,84 @@ function openForm(kind, id) {
   $('modalFields').innerHTML = fields;
   $('modalBg').classList.add('open');
 }
-$('modalCancel').onclick = () => $('modalBg').classList.remove('open');
+function closeForm() {
+  $('modalBg').classList.remove('open');
+  flushPending(); // anything that arrived live while the form was open
+}
+$('modalCancel').onclick = closeForm;
 
 $('modalSave').onclick = async () => {
   const { kind, id } = formState;
   const val = (k) => { const el = $('f_' + k); return el ? el.value.trim() : ''; };
   const record = id ? { ...data[kind].find(x => x.id === id) } : {};
-  for (const [key] of FIELD_DEFS[kind]) {
+  for (const [key, , type] of FIELD_DEFS[kind]) {
     if (key === 'subjects') record.subjects = val('subjects') ? val('subjects').split(',').map(s => s.trim().toLowerCase()).filter(s => SUBJECTS.includes(s)) : [];
+    else if (key === 'rollNumber') {
+      // Blank = no roll number yet, as on students registered before it
+      // existed; never store an empty string the app would have to guess at.
+      if (val('rollNumber')) record.rollNumber = val('rollNumber'); else delete record.rollNumber;
+    }
+    else if (type === 'number') { const n = Number(val(key)); if (Number.isFinite(n) && n > 0) record[key] = n; }
     else record[key] = val(key);
   }
-  if (!record.name) { $('modalError').textContent = 'Name is required.'; return; }
+  if (TITLED.includes(kind) ? !record.title : !record.name) {
+    $('modalError').textContent = (TITLED.includes(kind) ? 'Title' : 'Name') + ' is required.'; return;
+  }
+  if (kind === 'classes' && (!record.day || !record.startsAt)) { $('modalError').textContent = 'A class needs a day and a start time.'; return; }
+  if (kind === 'quizzes' && !record.date) { $('modalError').textContent = 'A quiz needs a date.'; return; }
   if (kind === 'schools' && !/^\d{5}$/.test(record.code || '')) { $('modalError').textContent = 'School code must be 5 digits.'; return; }
   if (kind === 'teachers' && !/^\d{13}$/.test(record.cnic || '')) { $('modalError').textContent = 'CNIC must be 13 digits.'; return; }
   if (kind === 'students' && !/^\d{13}$/.test(record.fatherCnic || '')) { $('modalError').textContent = 'Father CNIC must be 13 digits.'; return; }
+  if (session.role === 'school' && id && kind !== 'schools' && record.schoolId !== session.schoolId) { $('modalError').textContent = 'That record belongs to another school.'; return; }
+  const schoolId = kind === 'schools' ? '' : (session.role === 'school' ? session.schoolId : val('schoolId'));
+  if (kind !== 'schools' && !schoolId) { $('modalError').textContent = 'Pick a school first.'; return; }
+  if (kind === 'sections') {
+    record.name = record.name.replace(/\s+/g, ' ');
+    if (!GRADES.includes(record.grade)) { $('modalError').textContent = 'Pick a grade.'; return; }
+    const duplicate = data.sections.some(s => s.id !== id && s.schoolId === schoolId && s.grade === record.grade &&
+      String(s.name || '').trim().replace(/\s+/g, ' ').toLowerCase() === record.name.toLowerCase());
+    if (duplicate) { $('modalError').textContent = record.grade + ' section ' + record.name + ' already exists for this school.'; return; }
+  }
   try {
     if (kind === 'schools') {
       const newId = id || slugify(record.name);
       record.id = newId;
       await req('PUT', '/schools/' + newId + '.json', record);
     } else {
-      const schoolId = session.role === 'school' ? session.schoolId : val('schoolId');
       const school = data.schools.find(s => s.id === schoolId);
       record.schoolId = schoolId;
-      record.schoolName = school ? school.name : '';
+      if (kind === 'sections') {
+        // Sections keep the app's exact shape: { id, schoolId, grade, name, createdAt, updatedAt }.
+        for (const key of Object.keys(record)) if (!['id', 'schoolId', 'grade', 'name', 'createdAt', 'updatedAt'].includes(key)) delete record[key];
+        const now = new Date().toISOString();
+        record.createdAt = record.createdAt || now;
+        record.updatedAt = now;
+      } else if (kind === 'teachers' || kind === 'students') {
+        // Only people carry a denormalised schoolName in the app's types;
+        // classes and quizzes keep just schoolId.
+        record.schoolName = school ? school.name : '';
+      }
       if (id) {
         record.id = id;
         await req('PUT', '/' + kind + '/' + id + '.json', record);
       } else {
-        const res = await req('POST', '/' + kind + '.json', { ...record, createdAt: new Date().toISOString() });
+        const res = await req('POST', '/' + kind + '.json', { ...record, createdAt: record.createdAt || new Date().toISOString() });
         await req('PATCH', '/' + kind + '/' + res.name + '.json', { id: res.name });
       }
     }
     $('modalBg').classList.remove('open');
-    await refresh();
+    await syncAfterWrite();
   } catch { $('modalError').textContent = 'Save failed — check the connection and try again.'; }
 };
 
 async function removeRecord(kind, id) {
   const record = data[kind].find(x => x.id === id);
   if (session.role === 'school' && kind !== 'schools' && record && record.schoolId !== session.schoolId) return;
-  if (!confirm('Delete ' + (record?.name || record?.title || 'this record') + '? This cannot be undone.')) return;
+  const label = kind === 'sections' && record ? record.grade + ' section ' + record.name : (record?.name || record?.title || 'this record');
+  const warning = kind === 'sections' ? ' Student records are not changed by this.' : '';
+  if (!confirm('Delete ' + label + '? This cannot be undone.' + warning)) return;
   await req('DELETE', '/' + kind + '/' + id + '.json');
-  await refresh();
+  await syncAfterWrite();
 }
 
 loadSchoolPick();
