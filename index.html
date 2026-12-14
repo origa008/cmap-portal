@@ -592,6 +592,91 @@
 
 <script>
 const DB = 'https://cmap-5256d-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+// ---------- anonymous Firebase Auth (Phase 1 database lock) ----------
+// The database rules are moving to require a signed-in user
+// (auth != null). This page has no user accounts of its own - admin and
+// school codes below are checked client-side - so it signs in anonymously
+// purely to satisfy the rules. The config is the same public client
+// config as cmap-app/src/services/firebase.ts (it identifies the project;
+// security comes from the rules, not from hiding this key).
+//
+// Graceful degradation is deliberate: until the Anonymous provider is
+// enabled in the Firebase console, signInAnonymously fails
+// (ADMIN_ONLY_OPERATION) and the page must keep working exactly as
+// before against the still-open test-mode rules. So every failure here
+// is caught, idToken simply stays null, REST calls go out without an
+// auth parameter, and the realtime listeners still start. Nothing in
+// rendering or login waits unboundedly on auth: callers race the attempt
+// against a timeout (waitForAuthAttempt) and proceed unauthenticated.
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyD0g9QfUFW5ZUYOjmOqODRx7W7geMOIz24',
+  authDomain: 'cmap-5256d.firebaseapp.com',
+  databaseURL: 'https://cmap-5256d-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'cmap-5256d',
+  storageBucket: 'cmap-5256d.firebasestorage.app',
+  messagingSenderId: '751515390987',
+  appId: '1:751515390987:web:1324caa6e358b9fb3ae30e',
+};
+let idToken = null; // current anonymous user's ID token, kept fresh below
+let firebaseApp = null; // shared by auth here and the realtime listeners
+let authAttempt = null; // Promise<app|null>; never rejects
+
+function ensureFirebaseAuth() {
+  if (authAttempt) return authAttempt;
+  authAttempt = (async () => {
+    try {
+      const [{ initializeApp }, { getAuth, signInAnonymously, onIdTokenChanged }] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+      ]);
+      // Reuse the app if the realtime code already created it (it can,
+      // if it stopped waiting on a slow auth attempt); initializeApp
+      // twice for the default app would throw.
+      firebaseApp = firebaseApp || initializeApp(FIREBASE_CONFIG);
+      const auth = getAuth(firebaseApp);
+      // Keeps idToken fresh across the hourly token refresh, so REST
+      // calls in a long-lived tab never send an expired token.
+      onIdTokenChanged(auth, async (user) => {
+        if (!user) { idToken = null; return; }
+        try {
+          const token = await user.getIdToken();
+          if (auth.currentUser === user) idToken = token;
+        } catch { if (auth.currentUser === user) idToken = null; }
+      });
+      try {
+        const credential = await signInAnonymously(auth);
+        idToken = await credential.user.getIdToken();
+      } catch (e) {
+        // Provider not enabled yet, or network trouble: continue
+        // unauthenticated (works while rules are open). A previously
+        // persisted anonymous user, if any, still gives us a token.
+        console.warn('cmap portal: anonymous sign-in unavailable, continuing unauthenticated', e);
+        if (auth.currentUser) {
+          try { idToken = await auth.currentUser.getIdToken(); } catch { /* stay unauthenticated */ }
+        }
+      }
+    } catch (e) {
+      console.warn('cmap portal: Firebase auth SDK did not load, continuing unauthenticated', e);
+    }
+    return firebaseApp;
+  })();
+  return authAttempt;
+}
+// Bounded wait for the auth attempt: resolves when it finishes (success
+// or failure) or after timeoutMs, whichever comes first, so a hung CDN
+// request can never stall login or the realtime listeners. If auth
+// lands late, onIdTokenChanged still fills idToken for later calls.
+function waitForAuthAttempt(timeoutMs) {
+  let timer;
+  return Promise.race([
+    ensureFirebaseAuth(),
+    new Promise((resolve) => { timer = setTimeout(resolve, timeoutMs); }),
+  ]).finally(() => clearTimeout(timer));
+}
+// Start signing in straight away, without blocking rendering: by the
+// time the first REST call or login happens the token is usually ready.
+ensureFirebaseAuth();
 // ===== EDIT ME: current app APK download link (single place) =====
 const $ = (id) => document.getElementById(id);
 const APK_URL = 'https://expo.dev/artifacts/eas/ZpWuZh0BbIlBz9d_ntNlzjvlvCcog-oLQG_3sZQ49hE.apk';
@@ -675,7 +760,16 @@ async function req(method, path, body) {
   let last;
   for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch(DB + path, {
+      // Give the anonymous sign-in a bounded chance to land first; on
+      // retries this also lets a slow sign-in catch up after a 401.
+      // With no token (provider not enabled yet) the call goes out
+      // exactly as before. The token is never logged: errors below
+      // report `path`, not the full URL.
+      await waitForAuthAttempt(5000);
+      const url = DB + path + (idToken
+        ? (path.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(idToken)
+        : '');
+      const r = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: body === undefined ? undefined : JSON.stringify(body),
@@ -765,15 +859,21 @@ async function startRealtime() {
   setLive('connecting');
   const connect = async () => {
     try {
+      // Start listening only after the anonymous sign-in attempt has
+      // finished (success or failure, bounded so a hung attempt cannot
+      // stall realtime): listeners opened unauthenticated would be
+      // rejected once the rules require auth != null, while a failed
+      // attempt still lets them start as before in test mode. Sharing
+      // one app with auth is what lets the SDK present the anonymous
+      // user's token on this connection. Admin/school scoping below
+      // remains client-side, exactly as with the REST reads.
+      await waitForAuthAttempt(8000);
       const [{ initializeApp }, { getDatabase, ref, onValue }] = await Promise.all([
         import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
         import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js'),
       ]);
-      // databaseURL alone is enough for the Realtime Database; there is no
-      // API key or auth in this page (see the rules caveat — access is
-      // governed by the database rules, and admin/school scoping below is
-      // client-side, exactly as it was with the REST reads).
-      const db = getDatabase(initializeApp({ databaseURL: DB }));
+      firebaseApp = firebaseApp || initializeApp(FIREBASE_CONFIG);
+      const db = getDatabase(firebaseApp);
       onValue(ref(db, '.info/connected'), (snap) => setLive(snap.val() === true ? 'live' : 'offline'));
       for (const node of NODES) {
         onValue(ref(db, node),
